@@ -1,0 +1,238 @@
+{
+  "info": {
+    "name": "GoogleKeep - Recordatorio y Attachment",
+    "_postman_id": "8c0f0d67-6a30-4c24-9e93-24f73dd2d442",
+    "description": "Pruebas CRUD para Recordatorio y Attachment",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "protocol",
+      "value": "http"
+    },
+    {
+      "key": "host",
+      "value": "localhost"
+    },
+    {
+      "key": "port",
+      "value": "3000"
+    },
+    {
+      "key": "basePath",
+      "value": "api/v1"
+    },
+    {
+      "key": "recordatorioId",
+      "value": "1"
+    },
+    {
+      "key": "attachmentId",
+      "value": "1"
+    },
+    {
+      "key": "noteId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Recordatorio",
+      "item": [
+        {
+          "name": "Recordatorio - Get All",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{protocol}}://{{host}}:{{port}}/{{basePath}}/recordatorio/getall",
+              "protocol": "{{protocol}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "{{basePath}}",
+                "recordatorio",
+                "getall"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Recordatorio - Get By Id",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{protocol}}://{{host}}:{{port}}/{{basePath}}/recordatorio/getbyid/{{recordatorioId}}",
+              "protocol": "{{protocol}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "{{basePath}}",
+                "recordatorio",
+                "getbyid",
+                "{{recordatorioId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Recordatorio - Save Or Update",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"note_id\": {{noteId}},\n  \"activo\": true\n}"
+            },
+            "url": {
+              "raw": "{{protocol}}://{{host}}:{{port}}/{{basePath}}/recordatorio/saveorupdate",
+              "protocol": "{{protocol}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "{{basePath}}",
+                "recordatorio",
+                "saveorupdate"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Recordatorio - Delete By Id",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{protocol}}://{{host}}:{{port}}/{{basePath}}/recordatorio/deletebyid/{{recordatorioId}}",
+              "protocol": "{{protocol}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "{{basePath}}",
+                "recordatorio",
+                "deletebyid",
+                "{{recordatorioId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Attachment",
+      "item": [
+        {
+          "name": "Attachment - Get All",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{protocol}}://{{host}}:{{port}}/{{basePath}}/attachment/getall",
+              "protocol": "{{protocol}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "{{basePath}}",
+                "attachment",
+                "getall"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Attachment - Get By Id",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{protocol}}://{{host}}:{{port}}/{{basePath}}/attachment/getbyid/{{attachmentId}}",
+              "protocol": "{{protocol}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "{{basePath}}",
+                "attachment",
+                "getbyid",
+                "{{attachmentId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Attachment - Save (Subir Archivo)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "note_id",
+                  "value": "{{noteId}}",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{protocol}}://{{host}}:{{port}}/{{basePath}}/attachment/save",
+              "protocol": "{{protocol}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "{{basePath}}",
+                "attachment",
+                "save"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Attachment - Delete",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{protocol}}://{{host}}:{{port}}/{{basePath}}/attachment/delete/{{attachmentId}}",
+              "protocol": "{{protocol}}",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{port}}",
+              "path": [
+                "{{basePath}}",
+                "attachment",
+                "delete",
+                "{{attachmentId}}"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
